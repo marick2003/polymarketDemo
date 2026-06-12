@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "markets": "Markets",
+    "portfolio": "Portfolio"
+  },
+  "wallet": {
+    "connect": "Connect Wallet",
+    "disconnect": "Disconnect"
+  },
+  "home": {
+    "hero_title": "On-chain Prediction Markets",
+    "hero_sub": "Trade on real-world events and earn rewards",
+    "total_volume": "Total Volume",
+    "open_markets": "Open Markets",
+    "traders": "Active Traders",
+    "search_placeholder": "Search markets..."
+  },
+  "market": {
+    "price_history": "Price History",
+    "order_book": "Order Book",
+    "trade": "Trade",
+    "buy_yes": "Buy YES",
+    "buy_no": "Buy NO",
+    "amount": "Amount",
+    "price": "Current Price",
+    "shares": "Est. Shares",
+    "potential_profit": "Potential Profit",
+    "buy": "Buy"
+  }
+}

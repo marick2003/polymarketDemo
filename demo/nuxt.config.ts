@@ -1,0 +1,25 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-01',
+  future: { compatibilityVersion: 4 },
+
+  modules: ['@nuxtjs/i18n', '@pinia/nuxt', '@nuxt/eslint'],
+
+  css: ['~/assets/main.css'],
+
+  vite: {
+    plugins: [(await import('@tailwindcss/vite')).default()],
+  },
+
+  i18n: {
+    strategy: 'prefix_except_default',
+    defaultLocale: 'zh-CN',
+    lazy: true,
+    langDir: 'i18n/locales/',
+    locales: [
+      { code: 'zh-CN', file: 'zh-CN.json', name: '简体中文' },
+      { code: 'en', file: 'en.json', name: 'English' },
+    ],
+  },
+
+  typescript: { strict: true },
+})

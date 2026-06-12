@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -c ' *)",
+      "Bash(pip install *)",
+      "Bash(Out-File -Encoding utf8 \"C:\\\\polymarketDemo\\\\pdf_content.txt\")",
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "mcp__Claude_in_Chrome__navigate",
+      "mcp__Claude_in_Chrome__tabs_context_mcp"
+    ]
+  }
+}

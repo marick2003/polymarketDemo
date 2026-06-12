@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "markets": "市场",
+    "portfolio": "我的持仓"
+  },
+  "wallet": {
+    "connect": "连接钱包",
+    "disconnect": "断开连接"
+  },
+  "home": {
+    "hero_title": "链上预测市场",
+    "hero_sub": "对现实世界事件进行交易，赚取收益",
+    "total_volume": "总交易量",
+    "open_markets": "开放市场",
+    "traders": "活跃交易者",
+    "search_placeholder": "搜索市场..."
+  },
+  "market": {
+    "price_history": "价格历史",
+    "order_book": "委托订单",
+    "trade": "交易",
+    "buy_yes": "买 YES",
+    "buy_no": "买 NO",
+    "amount": "金额",
+    "price": "当前价格",
+    "shares": "可买份额",
+    "potential_profit": "潜在收益",
+    "buy": "购买"
+  }
+}
