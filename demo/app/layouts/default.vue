@@ -33,7 +33,7 @@ const { t } = useI18n()
             :value="locale"
             class="text-xs px-2 py-1 rounded cursor-pointer text-slate-300"
             style="background: var(--color-border)"
-            @change="setLocale(($event.target as HTMLSelectElement).value)"
+            @change="setLocale(($event.target as HTMLSelectElement).value as any)"
           >
             <option v-for="l in locales" :key="l.code" :value="l.code">{{ l.name }}</option>
           </select>
