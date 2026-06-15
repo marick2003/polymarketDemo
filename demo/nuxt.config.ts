@@ -2,7 +2,14 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-07-01',
   future: { compatibilityVersion: 4 },
 
-  modules: ['@nuxtjs/i18n', '@pinia/nuxt', '@nuxt/eslint'],
+  modules: ['@nuxtjs/i18n', '@pinia/nuxt', '@nuxt/eslint', 'nuxt-quasar-ui'],
+
+  quasar: {
+    plugins: ['Notify', 'Dialog'],
+    extras: {
+      fontIcons: ['material-icons'],
+    },
+  },
 
   css: ['~/assets/main.css'],
 
