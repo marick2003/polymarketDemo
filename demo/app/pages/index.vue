@@ -109,7 +109,7 @@ useHead({ title: `PolyDemo · ${t('nav.markets')}` })
           </span>
         </div>
 
-        <h3 class="font-semibold text-white text-sm leading-snug mb-4">{{ m.title }}</h3>
+        <div class="font-semibold text-white text-sm leading-snug mb-4">{{ m.title }}</div>
 
         <!-- Price Bars -->
         <div class="space-y-2 mb-4">
