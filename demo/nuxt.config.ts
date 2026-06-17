@@ -26,6 +26,12 @@ export default defineNuxtConfig({
       { code: 'zh-CN', file: 'zh-CN.json', name: '简体中文' },
       { code: 'en', file: 'en.json', name: 'English' },
     ],
+    detectBrowserLanguage: {
+      useCookie: true,
+      cookieKey: 'i18n_redirected',
+      redirectOn: 'root',
+      fallbackLocale: 'zh-CN',
+    },
   },
 
   typescript: { strict: true },

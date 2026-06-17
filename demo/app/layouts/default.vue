@@ -1,8 +1,15 @@
 <script setup lang="ts">
 import { useWalletStore } from '~/stores/wallet'
 const wallet = useWalletStore()
-const { locale, locales, setLocale } = useI18n()
+const { locale, locales } = useI18n()
 const { t } = useI18n()
+const switchLocalePath = useSwitchLocalePath()
+const router = useRouter()
+
+function changeLocale(code: string) {
+  console.log(code)
+  router.push(switchLocalePath(code))
+}
 </script>
 
 <template>
@@ -33,7 +40,7 @@ const { t } = useI18n()
             :value="locale"
             class="text-xs px-2 py-1 rounded cursor-pointer text-slate-300"
             style="background: var(--color-border)"
-            @change="setLocale(($event.target as HTMLSelectElement).value as any)"
+            @change="changeLocale(($event.target as HTMLSelectElement).value)"
           >
             <option v-for="l in locales" :key="l.code" :value="l.code">{{ l.name }}</option>
           </select>
