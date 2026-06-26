@@ -1,7 +1,9 @@
 {
   "nav": {
     "markets": "Markets",
-    "portfolio": "Portfolio"
+    "portfolio": "Portfolio",
+    "leaderboard": "Leaderboard",
+    "voting": "Voting"
   },
   "wallet": {
     "connect": "Connect Wallet",
@@ -26,5 +28,59 @@
     "shares": "Est. Shares",
     "potential_profit": "Potential Profit",
     "buy": "Buy"
+  },
+  "leaderboard": {
+    "title": "Leaderboard",
+    "subtitle": "View top traders by volume and profit",
+    "rank": "Rank",
+    "trader": "Trader",
+    "volume": "Volume",
+    "profit": "Profit",
+    "my_rank": "My Ranking",
+    "no_rank": "No rank yet",
+    "empty": "No data"
+  },
+  "voting": {
+    "title": "Voting",
+    "subtitle": "Become a validator, vote on market outcomes, and earn rewards",
+    "apply_title": "Wallet balance of 10 USDC lets you become a validator",
+    "apply_desc1": "Validator: Apply if your wallet has ≥ 10 USDC balance",
+    "apply_desc2": "Stake & Vote: Choose the outcome you agree with and stake it",
+    "apply_desc3": "Rewards: If your vote is the majority, you earn a bonus",
+    "apply_btn": "Apply for Validator",
+    "modal_apply_title": "Apply for a Validator",
+    "modal_apply_desc": "Each vote requires staking USDC to ensure you provide the correct result. If your result is in the majority you receive a bonus; if minority, your staked USDC will be confiscated.",
+    "modal_apply_agree": "I have read the statement and will work together to ensure market fairness",
+    "apply_confirm": "Confirm",
+    "cancel": "Cancel",
+    "accuracy": "Accuracy",
+    "active": "Active",
+    "pending_challenge": "Pending Challenge",
+    "ended": "Ended",
+    "search_placeholder": "Please enter the market name",
+    "current_result": "Current Outcome",
+    "voters": "Total Voters",
+    "my_vote": "My Vote",
+    "challenged": "has challenged",
+    "vote_btn": "Vote",
+    "voted": "Voted",
+    "empty": "No votes found",
+    "vote_modal_title": "Voting",
+    "stake_amount": "Stake Amount",
+    "select_outcome": "Select outcome",
+    "tab_result": "Current Outcome",
+    "tab_details": "Details",
+    "tab_rules": "Voting Rules",
+    "vote_status": "Voting Status",
+    "your_vote": "Your Vote",
+    "challenge_status": "Challenge Status",
+    "description": "Description",
+    "voting_options": "Voting Options",
+    "timestamp": "Timestamp",
+    "reward_pool": "Total Reward Pool",
+    "max_winners": "Max Winners",
+    "vote_stake": "Voting Stake",
+    "challenge_stake": "Challenge Stake",
+    "rules_note": "Correct voters share the reward pool equally (by vote time order, up to max winners). Incorrect voters lose their staked amount."
   }
 }

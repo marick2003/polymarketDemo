@@ -1,7 +1,9 @@
 {
   "nav": {
     "markets": "市场",
-    "portfolio": "我的持仓"
+    "portfolio": "我的持仓",
+    "leaderboard": "排名",
+    "voting": "投票"
   },
   "wallet": {
     "connect": "连接钱包",
@@ -26,5 +28,59 @@
     "shares": "可买份额",
     "potential_profit": "潜在收益",
     "buy": "购买"
+  },
+  "leaderboard": {
+    "title": "排名榜",
+    "subtitle": "查看平台交易量与收益排行",
+    "rank": "排名",
+    "trader": "交易者",
+    "volume": "交易量",
+    "profit": "收益",
+    "my_rank": "我的排名",
+    "no_rank": "暂无排名",
+    "empty": "暂无数据"
+  },
+  "voting": {
+    "title": "投票",
+    "subtitle": "成为验证者，参与市场结果投票并赚取奖金",
+    "apply_title": "钱包有 10 USDC 余额，便可成为验证者",
+    "apply_desc1": "验证者资格：钱包余额达 10 USDC 即可申请",
+    "apply_desc2": "选择与质押：选择您认同的结果并进行质押",
+    "apply_desc3": "奖金机制：您的投票为多数，便可获取奖金",
+    "apply_btn": "申请验证者",
+    "modal_apply_title": "申请成为验证者",
+    "modal_apply_desc": "每次投票需质押金额，以确保您提供正确结果。当您选择结果为多数时，投票结束将获取奖励；若为少数时，将没收您的质押金额。",
+    "modal_apply_agree": "我已阅读声明，一同确保市场公正性",
+    "apply_confirm": "申请",
+    "cancel": "取消",
+    "accuracy": "正确率",
+    "active": "进行中",
+    "pending_challenge": "等待挑战",
+    "ended": "已结束",
+    "search_placeholder": "请输入市场名称",
+    "current_result": "当前结果",
+    "voters": "参与人数",
+    "my_vote": "我的投票",
+    "challenged": "已挑战",
+    "vote_btn": "投票",
+    "voted": "已投票",
+    "empty": "暂无相关投票",
+    "vote_modal_title": "投票",
+    "stake_amount": "质押金额",
+    "select_outcome": "选择结果",
+    "tab_result": "当前结果",
+    "tab_details": "详情",
+    "tab_rules": "投票规则",
+    "vote_status": "投票状态",
+    "your_vote": "您的投票",
+    "challenge_status": "挑战状态",
+    "description": "描述",
+    "voting_options": "投票选项",
+    "timestamp": "时间戳",
+    "reward_pool": "奖励总金额",
+    "max_winners": "最高奖励人数",
+    "vote_stake": "投票质押金额",
+    "challenge_stake": "挑战质押金额",
+    "rules_note": "投票正确者均分奖励总金额（按投票时间顺序，最多限奖励人数）。投票错误者质押金额将被没收。"
   }
 }
