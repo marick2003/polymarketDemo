@@ -1,12 +1,7 @@
 <script setup lang="ts">
-import { use } from 'echarts/core'
-import { LineChart } from 'echarts/charts'
-import { GridComponent, TooltipComponent, LegendComponent } from 'echarts/components'
-import { CanvasRenderer } from 'echarts/renderers'
-import VChart from 'vue-echarts'
 import { formatPrice, formatVolume } from '~/utils/format'
 
-use([LineChart, GridComponent, TooltipComponent, LegendComponent, CanvasRenderer])
+const VChart = defineAsyncComponent(() => import('vue-echarts'))
 
 const { t } = useI18n()
 const route = useRoute()
@@ -167,7 +162,9 @@ useHead({ title: `${market.value?.title} · PolyDemo` })
           style="background: var(--color-surface); border: 1px solid var(--color-border)"
         >
           <h2 class="text-sm font-semibold text-slate-300 mb-4">{{ t('market.price_history') }}</h2>
-          <VChart :option="chartOption" style="height: 260px" autoresize />
+          <ClientOnly>
+            <VChart :option="chartOption" style="height: 260px" autoresize />
+          </ClientOnly>
         </div>
 
         <!-- Order Book -->

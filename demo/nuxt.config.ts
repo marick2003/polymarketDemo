@@ -18,6 +18,7 @@ export default defineNuxtConfig({
   },
 
   i18n: {
+    restructureDir: false,
     strategy: 'prefix_except_default',
     defaultLocale: 'zh-CN',
     lazy: true,

@@ -12,7 +12,11 @@
       "PowerShell(Get-ChildItem C:\\\\polymarketDemo\\\\demo\\\\app -Recurse | Where-Object { -not $_.PSIsContainer } | Select-Object FullName | Select-Object -First 50)",
       "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/leaderboard\" -TimeoutSec 5 -UseBasicParsing)",
       "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000/voting\" -TimeoutSec 5 -UseBasicParsing)",
-      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000\" -TimeoutSec 5 -UseBasicParsing)"
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:3000\" -TimeoutSec 5 -UseBasicParsing)",
+      "mcp__visualize__read_me",
+      "Bash(npm run *)",
+      "mcp__Claude_in_Chrome__list_connected_browsers",
+      "Bash(curl -s \"http://localhost:3001/markets/demo\")"
     ]
   }
 }
