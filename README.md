@@ -45,34 +45,40 @@ PolyMarket Demo 是一個去中心化預測市場（Prediction Market）前端�
 
 ## 快速開始
 
+本 repo 為 **pnpm workspace monorepo**，目前包含兩個套件：
+
+| 套件 | 說明 | 技術 |
+|------|------|------|
+| [`demo/`](demo/CLAUDE.md) | 主應用（市場列表 / 交易 / 投資組合） | Nuxt 4 |
+| [`admin/`](admin/CLAUDE.md) | 後台管理 SPA | Vue 3 + Vite + Element Plus |
+
 ### 前置需求
 
-- Node.js >= 18
-- npm >= 9
+- Node.js（`demo` >= 18；`admin` 需 24，見 `admin/.nvmrc`）
+- pnpm >= 10.33（由根目錄 `package.json` 的 `packageManager` 鎖定，透過 Corepack 自動切換）
 
 ### 安裝與啟動
 
 ```bash
-# 1. 進入應用目錄
-cd demo
+# 於 repo 根目錄安裝所有套件的依賴
+pnpm install
 
-# 2. 安裝依賴
-npm install
+# 啟動 demo（Nuxt，http://localhost:3000）
+pnpm dev:demo
 
-# 3. 啟動開發伺服器
-npm run dev
+# 啟動 admin（Vite，http://localhost:3100）
+pnpm dev:admin
 ```
 
-開啟瀏覽器訪問 [http://localhost:3000](http://localhost:3000)
+也可以 `cd demo` 或 `cd admin` 後直接執行該套件的 `pnpm dev`。
 
 ### 其他指令
 
 ```bash
-npm run build      # 建置生產版本
-npm run preview    # 預覽生產建置
-npm run lint       # 執行 ESLint 檢查
-npm run lint:fix   # 自動修正 Lint 問題
-npm run format     # Prettier 格式化
+pnpm build:demo     # 建置 demo 生產版本
+pnpm build:admin    # 建置 admin 生產版本
+pnpm lint           # 對所有套件執行 ESLint
+pnpm format         # 對所有套件執行 Prettier
 ```
 
 ---
@@ -81,7 +87,7 @@ npm run format     # Prettier 格式化
 
 ```
 polymarketDemo/
-├── demo/                        # 主應用程式
+├── demo/                        # 主應用程式（Nuxt 4）
 │   ├── app/                     # Nuxt 4 應用目錄
 │   │   ├── composables/
 │   │   │   ├── useMarkets.ts    # 市場模擬數據
@@ -103,6 +109,16 @@ polymarketDemo/
 │   │   └── market.ts            # 共用型別定義
 │   ├── nuxt.config.ts           # Nuxt 設定
 │   └── package.json
+├── admin/                       # 後台管理 SPA（Vue 3 + Vite + Element Plus）
+│   ├── src/
+│   │   ├── i18n/                # vue-i18n 設定與語系檔
+│   │   ├── router/               # vue-router 路由
+│   │   ├── views/                # 路由頁面
+│   │   └── main.ts
+│   ├── vite.config.ts
+│   └── package.json
+├── pnpm-workspace.yaml           # monorepo workspace 定義
+├── package.json                  # workspace 根指令
 └── README.md
 ```
 

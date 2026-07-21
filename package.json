@@ -1,0 +1,13 @@
+{
+  "name": "polymarket-monorepo",
+  "private": true,
+  "packageManager": "pnpm@10.34.5",
+  "scripts": {
+    "dev:demo": "pnpm --filter demo dev",
+    "dev:admin": "pnpm --filter admin dev",
+    "build:demo": "pnpm --filter demo build",
+    "build:admin": "pnpm --filter admin build",
+    "lint": "pnpm -r lint",
+    "format": "pnpm -r format"
+  }
+}

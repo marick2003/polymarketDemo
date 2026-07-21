@@ -38,6 +38,87 @@ const market = {
 // Deadline = 6h 18m 47s from now
 const deadline = Date.now() + 6 * 3600000 + 18 * 60000 + 47000
 
+// ── Mock pending orders ───────────────────
+interface PendingOrder {
+  id: number
+  action: 'BUY' | 'SELL'
+  side: 'YES' | 'NO'
+  filled: number
+  total: number
+  price: number
+  amount: number
+}
+const pendingOrders = ref<PendingOrder[]>([
+  {
+    id: 1,
+    action: 'BUY',
+    side: 'YES',
+    filled: 0,
+    total: 5,
+    price: 5,
+    amount: 0.25,
+  },
+  {
+    id: 2,
+    action: 'BUY',
+    side: 'YES',
+    filled: 0,
+    total: 5,
+    price: 5,
+    amount: 0.25,
+  },
+])
+function cancelOrder(id: number) {
+  pendingOrders.value = pendingOrders.value.filter((o) => o.id !== id)
+}
+function cancelAllOrders() {
+  pendingOrders.value = []
+}
+
+// ── Mock trade history ────────────────────
+interface TradeRecord {
+  id: number
+  action: 'BUY' | 'SELL'
+  side: 'YES' | 'NO'
+  shares: number
+  price: number
+  amount: number
+  date: string
+  status: 'filled' | 'cancelled'
+}
+const tradeHistory: TradeRecord[] = [
+  {
+    id: 1,
+    action: 'BUY',
+    side: 'YES',
+    shares: 3.2,
+    price: 12,
+    amount: 0.38,
+    date: '06/30 14:32',
+    status: 'filled',
+  },
+  {
+    id: 2,
+    action: 'SELL',
+    side: 'NO',
+    shares: 5.0,
+    price: 89,
+    amount: 4.45,
+    date: '06/29 09:15',
+    status: 'filled',
+  },
+  {
+    id: 3,
+    action: 'BUY',
+    side: 'YES',
+    shares: 2.0,
+    price: 8,
+    amount: 0.16,
+    date: '06/28 16:40',
+    status: 'cancelled',
+  },
+]
+
 // ── Mock position ─────────────────────────
 const position = {
   side: 'YES' as const,
@@ -659,9 +740,136 @@ useHead({ title: `市場詳情 Demo · PolyDemo` })
             </div>
           </template>
 
-          <div v-else class="py-12 text-center text-gray-400 text-sm">
-            {{ posTab === 'orders' ? t('market.no_pending_orders') : t('market.no_history') }}
-          </div>
+          <!-- ── Orders Tab ─────────────────────── -->
+          <template v-else-if="posTab === 'orders'">
+            <!-- Section header -->
+            <div class="flex items-center justify-between px-4 py-3">
+              <span class="text-sm font-semibold text-gray-900">
+                {{ t('market.unfilled_orders') }}
+              </span>
+              <button
+                v-if="pendingOrders.length > 0"
+                class="text-sm font-semibold"
+                style="color: #ff4444"
+                @click="cancelAllOrders"
+              >
+                {{ t('market.cancel_all') }}
+              </button>
+            </div>
+
+            <!-- Order list -->
+            <template v-if="pendingOrders.length > 0">
+              <div
+                v-for="order in pendingOrders"
+                :key="order.id"
+                class="mx-4 mb-3 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3"
+              >
+                <div class="flex items-start justify-between">
+                  <!-- Left: action badge + side chip -->
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="rounded px-2 py-0.5 text-xs font-bold text-white"
+                      :style="order.action === 'BUY' ? 'background:#00b94a' : 'background:#ff4444'"
+                    >
+                      {{
+                        order.action === 'BUY' ? t('market.buy_action') : t('market.sell_action')
+                      }}
+                    </span>
+                    <span
+                      class="rounded px-2 py-0.5 text-xs font-semibold"
+                      :style="
+                        order.side === 'YES'
+                          ? 'background:#e8f4ff; color:#007aff'
+                          : 'background:#fff0f0; color:#ff4444'
+                      "
+                    >
+                      {{ order.side === 'YES' ? t('market.yes_label') : t('market.no_label') }}
+                    </span>
+                  </div>
+                  <!-- Right: fill ratio + cancel -->
+                  <div class="flex items-center gap-3">
+                    <span class="text-sm font-semibold text-gray-700">
+                      {{ order.filled }}/{{ order.total }}
+                    </span>
+                    <button
+                      class="flex h-6 w-6 items-center justify-center rounded-full text-gray-400 hover:bg-gray-200"
+                      @click="cancelOrder(order.id)"
+                    >
+                      ×
+                    </button>
+                  </div>
+                </div>
+                <!-- Price row -->
+                <div class="mt-2 flex items-center justify-between text-xs text-gray-500">
+                  <span class="font-medium text-gray-800">
+                    {{ order.price }}¢ · ${{ order.amount.toFixed(2) }}
+                  </span>
+                  <span>{{ t('market.until_cancel') }}</span>
+                </div>
+              </div>
+            </template>
+            <div v-else class="py-10 text-center text-sm text-gray-400">
+              {{ t('market.no_pending_orders') }}
+            </div>
+          </template>
+
+          <!-- ── History Tab ─────────────────────── -->
+          <template v-else>
+            <div class="px-4 py-3">
+              <div
+                v-for="record in tradeHistory"
+                :key="record.id"
+                class="mb-3 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3"
+              >
+                <div class="flex items-start justify-between">
+                  <!-- Left: action + side badges -->
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="rounded px-2 py-0.5 text-xs font-bold text-white"
+                      :style="record.action === 'BUY' ? 'background:#00b94a' : 'background:#ff4444'"
+                    >
+                      {{
+                        record.action === 'BUY' ? t('market.buy_action') : t('market.sell_action')
+                      }}
+                    </span>
+                    <span
+                      class="rounded px-2 py-0.5 text-xs font-semibold"
+                      :style="
+                        record.side === 'YES'
+                          ? 'background:#e8f4ff; color:#007aff'
+                          : 'background:#fff0f0; color:#ff4444'
+                      "
+                    >
+                      {{ record.side === 'YES' ? t('market.yes_label') : t('market.no_label') }}
+                    </span>
+                  </div>
+                  <!-- Right: status badge -->
+                  <span
+                    class="rounded-full px-2 py-0.5 text-xs font-semibold"
+                    :style="
+                      record.status === 'filled'
+                        ? 'background:#f0fff5; color:#00b94a'
+                        : 'background:#f5f5f5; color:#999'
+                    "
+                  >
+                    {{
+                      record.status === 'filled'
+                        ? t('market.history_filled')
+                        : t('market.history_cancelled')
+                    }}
+                  </span>
+                </div>
+                <!-- Detail row -->
+                <div class="mt-2 flex items-center justify-between text-xs text-gray-500">
+                  <span class="font-medium text-gray-800">
+                    {{ record.shares.toFixed(1) }} {{ t('market.shares_unit') }} ·
+                    {{ record.price }}¢ · ${{ record.amount.toFixed(2) }}
+                  </span>
+                  <span>{{ record.date }}</span>
+                </div>
+              </div>
+            </div>
+          </template>
         </div>
       </template>
 

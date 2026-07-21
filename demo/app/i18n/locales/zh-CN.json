@@ -52,7 +52,14 @@
     "market_tab": "市场",
     "about_tab": "关于",
     "no_pending_orders": "暂无委托单",
-    "no_history": "暂无历史记录"
+    "no_history": "暂无历史记录",
+    "unfilled_orders": "未成交委托单",
+    "cancel_all": "取消全部",
+    "until_cancel": "直到手动取消",
+    "buy_action": "买",
+    "sell_action": "卖",
+    "history_filled": "已成交",
+    "history_cancelled": "已取消"
   },
   "leaderboard": {
     "title": "排名榜",

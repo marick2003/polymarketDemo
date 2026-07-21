@@ -52,7 +52,14 @@
     "market_tab": "Market",
     "about_tab": "About",
     "no_pending_orders": "No pending orders",
-    "no_history": "No history yet"
+    "no_history": "No history yet",
+    "unfilled_orders": "Unfilled Orders",
+    "cancel_all": "Cancel All",
+    "until_cancel": "Until Manually Cancelled",
+    "buy_action": "Buy",
+    "sell_action": "Sell",
+    "history_filled": "Filled",
+    "history_cancelled": "Cancelled"
   },
   "leaderboard": {
     "title": "Leaderboard",

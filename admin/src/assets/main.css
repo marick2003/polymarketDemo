@@ -1,0 +1,12 @@
+:root {
+  --color-bg: #0d0e12;
+  --color-surface: #16181f;
+  --color-border: #2a2d3a;
+  --color-primary: #6c63ff;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: #e5e7eb;
+}
