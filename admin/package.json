@@ -15,6 +15,7 @@
     "format": "prettier --write \"**/*.{js,ts,vue,json,css,md}\""
   },
   "dependencies": {
+    "@polymarket/shared": "workspace:*",
     "@tanstack/vue-query": "^5.101.3",
     "@vueuse/core": "^14.3.0",
     "axios": "^1.18.1",

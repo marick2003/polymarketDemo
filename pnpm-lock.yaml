@@ -10,6 +10,9 @@ importers:
 
   admin:
     dependencies:
+      '@polymarket/shared':
+        specifier: workspace:*
+        version: link:../packages/shared
       '@tanstack/vue-query':
         specifier: ^5.101.3
         version: 5.101.3(vue@3.5.40(typescript@6.0.3))
@@ -138,6 +141,8 @@ importers:
       vue-tsc:
         specifier: ^2.2.10
         version: 2.2.12(typescript@5.9.3)
+
+  packages/shared: {}
 
 packages:
 
