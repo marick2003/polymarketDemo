@@ -18,4 +18,4 @@ app.use(i18n)
 app.use(ElementPlus)
 app.use(VueQueryPlugin)
 
-app.mount('#app')
+router.isReady().then(() => app.mount('#app'))

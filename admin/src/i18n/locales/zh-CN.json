@@ -1,6 +1,40 @@
 {
+  "menu": {
+    "dashboard": "總覽",
+    "markets": "市場管理",
+    "users": "使用者管理",
+    "settings": "系統設定"
+  },
   "dashboard": {
-    "title": "管理後台",
-    "subtitle": "Vue 3 + Vite workspace 套件"
+    "title": "總覽",
+    "subtitle": "系統概況",
+    "statMarkets": "市場總數",
+    "statUsers": "使用者總數",
+    "statVolume": "總成交量"
+  },
+  "markets": {
+    "title": "市場管理",
+    "subtitlePrefix": "以下表格資料型別（Market）與格式化函式（formatPrice / formatVolume）皆來自 workspace 共用套件",
+    "subtitleSuffix": "，與 demo 專案共用同一份定義。"
+  },
+  "users": {
+    "title": "使用者管理",
+    "subtitle": "示範表格（模擬資料）",
+    "columnName": "姓名",
+    "columnEmail": "Email",
+    "columnRole": "角色",
+    "columnStatus": "狀態",
+    "columnJoinedAt": "加入時間",
+    "statusActive": "啟用",
+    "statusDisabled": "停用"
+  },
+  "settings": {
+    "title": "系統設定",
+    "subtitle": "示範表單（不會實際送出）",
+    "siteName": "站台名稱",
+    "defaultLocale": "預設語系",
+    "notify": "啟用通知",
+    "save": "儲存設定",
+    "saved": "設定已儲存"
   }
 }

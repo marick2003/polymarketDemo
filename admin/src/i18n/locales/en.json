@@ -1,6 +1,40 @@
 {
+  "menu": {
+    "dashboard": "Dashboard",
+    "markets": "Markets",
+    "users": "Users",
+    "settings": "Settings"
+  },
   "dashboard": {
-    "title": "Admin Dashboard",
-    "subtitle": "Vue 3 + Vite workspace package"
+    "title": "Dashboard",
+    "subtitle": "System overview",
+    "statMarkets": "Total Markets",
+    "statUsers": "Total Users",
+    "statVolume": "Total Volume"
+  },
+  "markets": {
+    "title": "Markets",
+    "subtitlePrefix": "The table's data type (Market) and formatters (formatPrice / formatVolume) come from the workspace package",
+    "subtitleSuffix": ", shared with the demo project."
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Demo table (mock data)",
+    "columnName": "Name",
+    "columnEmail": "Email",
+    "columnRole": "Role",
+    "columnStatus": "Status",
+    "columnJoinedAt": "Joined",
+    "statusActive": "Active",
+    "statusDisabled": "Disabled"
+  },
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Demo form (not actually submitted)",
+    "siteName": "Site Name",
+    "defaultLocale": "Default Locale",
+    "notify": "Enable Notifications",
+    "save": "Save Settings",
+    "saved": "Settings saved"
   }
 }
