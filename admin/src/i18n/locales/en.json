@@ -2,20 +2,53 @@
   "menu": {
     "dashboard": "Dashboard",
     "markets": "Markets",
+    "orders": "Orders",
     "users": "Users",
     "settings": "Settings"
+  },
+  "common": {
+    "logout": "Logout"
+  },
+  "auth": {
+    "title": "Polymarket Admin",
+    "username": "Username",
+    "password": "Password",
+    "login": "Login",
+    "hint": "Demo credentials: admin / admin",
+    "errorRequired": "Please enter a username and password",
+    "errorInvalid": "Invalid username or password (demo credentials: admin / admin)"
   },
   "dashboard": {
     "title": "Dashboard",
     "subtitle": "System overview",
     "statMarkets": "Total Markets",
+    "statResolved": "Resolved Markets",
     "statUsers": "Total Users",
     "statVolume": "Total Volume"
   },
   "markets": {
     "title": "Markets",
-    "subtitlePrefix": "The table's data type (Market) and formatters (formatPrice / formatVolume) come from the workspace package",
-    "subtitleSuffix": ", shared with the demo project."
+    "subtitlePrefix": "This table's data type (Market) and formatters (formatPrice / formatVolume) come from the workspace package",
+    "subtitleSuffix": ", shared with the demo project.",
+    "columnAction": "Action",
+    "resolve": "Resolve",
+    "reopen": "Reopen",
+    "resolveDialogTitle": "Resolve Market",
+    "resolveConfirm": "Confirm",
+    "cancel": "Cancel"
+  },
+  "orders": {
+    "title": "Orders",
+    "columnMarket": "Market",
+    "columnUser": "User",
+    "columnAction": "Action",
+    "columnSide": "Side",
+    "columnPrice": "Price",
+    "columnAmount": "Amount",
+    "columnStatus": "Status",
+    "columnTime": "Time",
+    "filterMarket": "Filter by market",
+    "filterStatus": "Filter by status"
   },
   "users": {
     "title": "Users",
@@ -25,8 +58,11 @@
     "columnRole": "Role",
     "columnStatus": "Status",
     "columnJoinedAt": "Joined",
+    "columnAction": "Action",
     "statusActive": "Active",
-    "statusDisabled": "Disabled"
+    "statusDisabled": "Disabled",
+    "suspend": "Suspend",
+    "unsuspend": "Unsuspend"
   },
   "settings": {
     "title": "Settings",

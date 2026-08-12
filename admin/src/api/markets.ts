@@ -39,3 +39,33 @@ const mockMarkets: Market[] = [
 export function fetchMarkets(): Promise<Market[]> {
   return new Promise((resolve) => setTimeout(() => resolve(mockMarkets), 600))
 }
+
+export function resolveMarket(id: string, outcome: 'YES' | 'NO'): Promise<Market> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const market = mockMarkets.find((m) => m.id === id)
+      if (!market) {
+        reject(new Error(`market ${id} not found`))
+        return
+      }
+      market.resolved = true
+      market.outcome = outcome
+      resolve(market)
+    }, 400)
+  })
+}
+
+export function reopenMarket(id: string): Promise<Market> {
+  return new Promise((resolve, reject) => {
+    setTimeout(() => {
+      const market = mockMarkets.find((m) => m.id === id)
+      if (!market) {
+        reject(new Error(`market ${id} not found`))
+        return
+      }
+      market.resolved = false
+      market.outcome = undefined
+      resolve(market)
+    }, 400)
+  })
+}

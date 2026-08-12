@@ -1,12 +1,31 @@
 <script setup lang="ts">
-import { useQuery } from '@tanstack/vue-query'
-import { TestComponent } from '@polymarket/shared'
-import { fetchMarkets } from '../api/markets'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/vue-query'
+import { TestComponent, type Market } from '@polymarket/shared'
+import { fetchMarkets, reopenMarket, resolveMarket } from '../api/markets'
 import MarketsTable from '../components/MarketsTable.vue'
+
+const queryClient = useQueryClient()
 
 const { data: markets, isLoading } = useQuery({
   queryKey: ['markets'],
   queryFn: fetchMarkets,
+})
+
+function patchMarket(updated: Market) {
+  queryClient.setQueryData<Market[]>(['markets'], (old) =>
+    old?.map((m) => (m.id === updated.id ? updated : m)),
+  )
+}
+
+const { mutate: doResolve } = useMutation({
+  mutationFn: ({ id, outcome }: { id: string; outcome: 'YES' | 'NO' }) =>
+    resolveMarket(id, outcome),
+  onSuccess: patchMarket,
+})
+
+const { mutate: doReopen } = useMutation({
+  mutationFn: (id: string) => reopenMarket(id),
+  onSuccess: patchMarket,
 })
 </script>
 
@@ -18,6 +37,11 @@ const { data: markets, isLoading } = useQuery({
     </p>
     <TestComponent />
     <div style="height: 1rem" />
-    <MarketsTable :markets="markets" :loading="isLoading" />
+    <MarketsTable
+      :markets="markets"
+      :loading="isLoading"
+      @resolve="(id, outcome) => doResolve({ id, outcome })"
+      @reopen="(id) => doReopen(id)"
+    />
   </div>
 </template>

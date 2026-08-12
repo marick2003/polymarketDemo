@@ -2,20 +2,53 @@
   "menu": {
     "dashboard": "總覽",
     "markets": "市場管理",
+    "orders": "訂單/交易紀錄",
     "users": "使用者管理",
     "settings": "系統設定"
+  },
+  "common": {
+    "logout": "登出"
+  },
+  "auth": {
+    "title": "Polymarket Admin",
+    "username": "帳號",
+    "password": "密碼",
+    "login": "登入",
+    "hint": "示範帳密：admin / admin",
+    "errorRequired": "請輸入帳號密碼",
+    "errorInvalid": "帳號或密碼錯誤（示範帳密：admin / admin）"
   },
   "dashboard": {
     "title": "總覽",
     "subtitle": "系統概況",
     "statMarkets": "市場總數",
+    "statResolved": "已結算市場",
     "statUsers": "使用者總數",
     "statVolume": "總成交量"
   },
   "markets": {
     "title": "市場管理",
     "subtitlePrefix": "以下表格資料型別（Market）與格式化函式（formatPrice / formatVolume）皆來自 workspace 共用套件",
-    "subtitleSuffix": "，與 demo 專案共用同一份定義。"
+    "subtitleSuffix": "，與 demo 專案共用同一份定義。",
+    "columnAction": "操作",
+    "resolve": "結算",
+    "reopen": "取消結算",
+    "resolveDialogTitle": "市場結算",
+    "resolveConfirm": "確認結算",
+    "cancel": "取消"
+  },
+  "orders": {
+    "title": "訂單/交易紀錄",
+    "columnMarket": "市場",
+    "columnUser": "使用者",
+    "columnAction": "動作",
+    "columnSide": "方向",
+    "columnPrice": "價格",
+    "columnAmount": "金額",
+    "columnStatus": "狀態",
+    "columnTime": "時間",
+    "filterMarket": "依市場篩選",
+    "filterStatus": "依狀態篩選"
   },
   "users": {
     "title": "使用者管理",
@@ -25,8 +58,11 @@
     "columnRole": "角色",
     "columnStatus": "狀態",
     "columnJoinedAt": "加入時間",
+    "columnAction": "操作",
     "statusActive": "啟用",
-    "statusDisabled": "停用"
+    "statusDisabled": "停用",
+    "suspend": "停權",
+    "unsuspend": "解除停權"
   },
   "settings": {
     "title": "系統設定",
